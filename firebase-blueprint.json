@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "PlannerConfig": {
+      "title": "PlannerConfig",
+      "description": "Student routine, target date, lecture duration, and study preferences for On Track.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "averageLectureMinutes": { "type": "integer", "description": "Average duration of one lecture in minutes" },
+        "targetDateIso": { "type": "string", "description": "Target completion date in YYYY-MM-DD format" },
+        "wakeUpMinutes": { "type": "integer", "description": "Wake-up time in minutes from midnight" },
+        "sleepMinutes": { "type": "integer", "description": "Sleep time in minutes from midnight" },
+        "breakfastEnabled": { "type": "boolean" },
+        "breakfastStartMinutes": { "type": "integer" },
+        "breakfastDurationMinutes": { "type": "integer" },
+        "lunchEnabled": { "type": "boolean" },
+        "lunchStartMinutes": { "type": "integer" },
+        "lunchDurationMinutes": { "type": "integer" },
+        "dinnerEnabled": { "type": "boolean" },
+        "dinnerStartMinutes": { "type": "integer" },
+        "dinnerDurationMinutes": { "type": "integer" },
+        "preferredSessionMinutes": { "type": "integer" },
+        "shortBreakMinutes": { "type": "integer" },
+        "longBreakMinutes": { "type": "integer" },
+        "maxBacklogLecturesPerDay": { "type": "integer" },
+        "morningPreferredSubjectIds": { "type": "array" },
+        "includeDailyRevision": { "type": "boolean" },
+        "includeDppPractice": { "type": "boolean" },
+        "includeWeeklyRevisionAndTests": { "type": "boolean" },
+        "attendsLiveClasses": { "type": "boolean" },
+        "hasGeneratedPlanner": { "type": "boolean" },
+        "plannerGeneratedAtIso": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId",
+        "averageLectureMinutes",
+        "targetDateIso",
+        "wakeUpMinutes",
+        "sleepMinutes",
+        "breakfastEnabled",
+        "breakfastStartMinutes",
+        "breakfastDurationMinutes",
+        "lunchEnabled",
+        "lunchStartMinutes",
+        "lunchDurationMinutes",
+        "dinnerEnabled",
+        "dinnerStartMinutes",
+        "dinnerDurationMinutes",
+        "preferredSessionMinutes",
+        "shortBreakMinutes",
+        "longBreakMinutes",
+        "maxBacklogLecturesPerDay",
+        "morningPreferredSubjectIds",
+        "includeDailyRevision",
+        "includeDppPractice",
+        "includeWeeklyRevisionAndTests",
+        "attendsLiveClasses",
+        "hasGeneratedPlanner",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Student-defined subject with backlog lectures, assignments/DPPs, revision topics, and priority.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "pendingLectures": { "type": "integer" },
+        "completedLectures": { "type": "integer" },
+        "pendingAssignments": { "type": "integer" },
+        "completedAssignments": { "type": "integer" },
+        "pendingRevisionTopics": { "type": "integer" },
+        "completedRevisionTopics": { "type": "integer" },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "colorIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "name",
+        "pendingLectures",
+        "completedLectures",
+        "pendingAssignments",
+        "completedAssignments",
+        "pendingRevisionTopics",
+        "completedRevisionTopics",
+        "priority",
+        "colorIndex",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LiveClass": {
+      "title": "LiveClass",
+      "description": "Recurring live class schedule occupying study hours.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "startMinutes": { "type": "integer" },
+        "endMinutes": { "type": "integer" },
+        "daysOfWeek": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "startMinutes", "endMinutes", "daysOfWeek", "createdAt", "updatedAt"]
+    },
+    "ExtraActivity": {
+      "title": "ExtraActivity",
+      "description": "Non-study daily commitment reserved in the student's schedule.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "startMinutes": { "type": "integer" },
+        "endMinutes": { "type": "integer" },
+        "daysOfWeek": { "type": "array" },
+        "repeatWeekly": { "type": "boolean" },
+        "specificDateIso": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "startMinutes", "endMinutes", "daysOfWeek", "repeatWeekly", "createdAt", "updatedAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Scheduled study session, live class, break, meal, or activity on a specific date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "startMinutes": { "type": "integer" },
+        "endMinutes": { "type": "integer" },
+        "title": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "taskType": { "type": "string", "enum": ["LECTURE", "DPP", "REVISION", "WEEKLY_TEST", "LIVE_CLASS", "BREAK", "EXTRA_ACTIVITY", "MEAL"] },
+        "status": { "type": "string", "enum": ["PENDING", "COMPLETED", "SKIPPED", "RESCHEDULED"] },
+        "actualMinutes": { "type": "integer" },
+        "unitCount": { "type": "integer" },
+        "notes": { "type": "string" },
+        "manual": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateIso", "startMinutes", "endMinutes", "title", "taskType", "status", "actualMinutes", "unitCount", "manual", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/planner/{configId}": {
+      "schema": { "$ref": "#/entities/PlannerConfig" },
+      "description": "Student's planner configuration document (config)."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Student-defined subjects and backlog counts."
+    },
+    "/users/{userId}/liveClasses/{classId}": {
+      "schema": { "$ref": "#/entities/LiveClass" },
+      "description": "Student's recurring live classes."
+    },
+    "/users/{userId}/extraActivities/{activityId}": {
+      "schema": { "$ref": "#/entities/ExtraActivity" },
+      "description": "Student's daily extra activities and commitments."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Generated and manual daily schedule tasks."
+    }
+  }
+}

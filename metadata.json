@@ -1,0 +1,6 @@
+{
+  "name": "On Track",
+  "description": "Personalized smart study planner built around your backlog, daily routine, live classes, and target completion date.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
